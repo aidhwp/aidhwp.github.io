@@ -123,11 +123,6 @@
       border-radius: 8px;
     }
 
-    .topics-of-interest details:first-child {
-      grid-column: 1 / -1;
-      background: #edf5ff;
-    }
-
     .topics-of-interest summary {
       display: grid;
       grid-template-columns: 1.6rem 1fr 1rem;
@@ -343,72 +338,8 @@
 
   <section class="scope" aria-labelledby="topics-heading">
     <h2 id="topics-heading">Topics of interest</h2>
-    <p>We welcome submissions on these and related topics. Select a topic to show or hide its details.</p>
+    <p>We welcome submissions on the topics listed alphabetically below and on related areas. Select a topic to show or hide its details.</p>
     <div class="topics-of-interest">
-      <details open>
-        <summary>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 21C10 19 2 14 2 8.5a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3C22 14 14 19 12 21Z"/>
-            <path d="M5 12h4l2-4 2.5 7 2-3H19"/>
-          </svg>
-          <span><strong>Digital health and well-being</strong>
-            <span class="description">Using technologies for health management, well-being, and public health</span>
-          </span>
-        </summary>
-        <ul>
-          <li>Health monitoring and wearable sensing</li>
-          <li>Digital tools for promoting public health awareness</li>
-          <li>Assistive technologies for aging and independent living</li>
-          <li>Communication technologies for patients and providers</li>
-        </ul>
-      </details>
-      <details>
-        <summary>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 6C9 4 5 4 2 4.5v14C5 18 9 18 12 20c3-2 7-2 10-1.5v-14C19 4 15 4 12 6Zm0 0v14"/>
-          </svg>
-          <span><strong>Learning and education</strong>
-            <span class="description">Tools that support teaching, learning, skill development, and access to educational resources.</span>
-          </span>
-        </summary>
-        <ul>
-          <li>AI-assisted tutoring/personalized feedback</li>
-          <li>Learning analytics and assessment tools for educators</li>
-          <li>Accessible learning technologies</li>
-        </ul>
-      </details>
-      <details>
-        <summary>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="2" y="7" width="20" height="14" rx="2"/>
-            <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12q10 4 20 0M12 13v3"/>
-          </svg>
-          <span><strong>Work, business, and essential services</strong>
-            <span class="description">Practical solutions that improve workflows, support workers, and strengthen supply chains and service delivery.</span>
-          </span>
-        </summary>
-        <ul>
-          <li>Automated work-task and decision support</li>
-          <li>Supply chain planning and logistics</li>
-          <li>Scheduling and resource allocation for public services</li>
-        </ul>
-      </details>
-      <details>
-        <summary>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 2 21 6v5c0 5-4 9-9 11-5-2-9-6-9-11V6Z"/>
-            <path d="m8 12 3 3 5-6"/>
-          </svg>
-          <span><strong>Privacy, security, and trust</strong>
-            <span class="description">Practical approaches that protect information and make systems more reliable.</span>
-          </span>
-        </summary>
-        <ul>
-          <li>Privacy-preserving data sharing for confidential applications</li>
-          <li>Social Engineering Techniques and Prevention</li>
-          <li>Consent and transparency in digital services</li>
-        </ul>
-      </details>
       <details>
         <summary>
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -423,6 +354,23 @@
           <li>Smart Home Appliances</li>
           <li>Human-IOT interactions</li>
           <li>Distributed IOT systems</li>
+        </ul>
+      </details>
+      <details>
+        <summary>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21C10 19 2 14 2 8.5a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3C22 14 14 19 12 21Z"/>
+            <path d="M5 12h4l2-4 2.5 7 2-3H19"/>
+          </svg>
+          <span><strong>Digital health and well-being</strong>
+            <span class="description">Using technologies for health management, well-being, and public health</span>
+          </span>
+        </summary>
+        <ul>
+          <li>Health monitoring and wearable sensing</li>
+          <li>Digital tools for promoting public health awareness</li>
+          <li>Assistive technologies for aging and independent living</li>
+          <li>Communication technologies for patients and providers</li>
         </ul>
       </details>
       <details>
@@ -444,6 +392,37 @@
       <details>
         <summary>
           <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 6C9 4 5 4 2 4.5v14C5 18 9 18 12 20c3-2 7-2 10-1.5v-14C19 4 15 4 12 6Zm0 0v14"/>
+          </svg>
+          <span><strong>Learning and education</strong>
+            <span class="description">Tools that support teaching, learning, skill development, and access to educational resources.</span>
+          </span>
+        </summary>
+        <ul>
+          <li>AI-assisted tutoring/personalized feedback</li>
+          <li>Learning analytics and assessment tools for educators</li>
+          <li>Accessible learning technologies</li>
+        </ul>
+      </details>
+      <details>
+        <summary>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2 21 6v5c0 5-4 9-9 11-5-2-9-6-9-11V6Z"/>
+            <path d="m8 12 3 3 5-6"/>
+          </svg>
+          <span><strong>Privacy, security, and trust</strong>
+            <span class="description">Practical approaches that protect information and make systems more reliable.</span>
+          </span>
+        </summary>
+        <ul>
+          <li>Privacy-preserving data sharing for confidential applications</li>
+          <li>Social Engineering Techniques and Prevention</li>
+          <li>Consent and transparency in digital services</li>
+        </ul>
+      </details>
+      <details>
+        <summary>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10L3 7m9 5 9-5m-9 5v10M7.5 4.5l9 5"/>
           </svg>
           <span><strong>Prototypes, deployment, and lessons learned</strong>
@@ -454,6 +433,22 @@
           <li>Prototype evaluation with intended users</li>
           <li>Integration of existing tools and workflows</li>
           <li>Deployment failures and design revisions</li>
+        </ul>
+      </details>
+      <details>
+        <summary>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="7" width="20" height="14" rx="2"/>
+            <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12q10 4 20 0M12 13v3"/>
+          </svg>
+          <span><strong>Work, business, and essential services</strong>
+            <span class="description">Practical solutions that improve workflows, support workers, and strengthen supply chains and service delivery.</span>
+          </span>
+        </summary>
+        <ul>
+          <li>Automated work-task and decision support</li>
+          <li>Supply chain planning and logistics</li>
+          <li>Scheduling and resource allocation for public services</li>
         </ul>
       </details>
     </div>
