@@ -3,64 +3,455 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>AI-DHWP 2026</title>
+  <title>HumanCom 2027 | 3rd International Conference on Human Computing</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    body { text-align: left; }
+    nav, footer { background-color: #286398; }
+    nav { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; padding: 0.75rem 2rem; }
+    nav a { margin: 0; padding: 0.375rem 0; }
+    header p { font-size: 1.17rem; font-weight: bold; color: #333; }
+    .highlight-orange { color: #ad420e; }
+    .highlight-red { color: #b21b28; }
+    header a, main a { color: #075aa8; text-underline-offset: 0.15em; }
+    footer p { color: inherit; margin: 0.5rem 0 0; }
+
+    .skip-link {
+      position: absolute;
+      top: 0.5rem;
+      left: 0.5rem;
+      padding: 0.75rem 1rem;
+      background: white;
+      color: midnightblue;
+      transform: translateY(-160%);
+    }
+
+    .skip-link:focus { transform: none; }
+
+    :focus-visible {
+      outline: 3px solid #102d50;
+      outline-offset: 3px;
+      box-shadow: 0 0 0 3px white;
+    }
+
+    @media (forced-colors: active) {
+      :focus-visible { outline-color: Highlight; }
+    }
+
+    @media (max-width: 480px) {
+      nav, header, main, footer { padding-inline: 1rem; }
+      nav { column-gap: 1rem; }
+    }
+
+    .photo-gallery {
+      position: relative;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    .photo-gallery .image-slider {
+      margin: 0 8rem;
+      padding: 0;
+    }
+
+    .photo-gallery .slider-track img { margin: 0; }
+
+    .photo-gallery .image-slider.rolling {
+      scroll-snap-type: none;
+      scrollbar-width: none;
+    }
+
+    .photo-gallery .image-slider.rolling::-webkit-scrollbar { display: none; }
+
+    .gallery-toggle {
+      position: absolute;
+      z-index: 1;
+      top: 1.75rem;
+      right: 8.75rem;
+      border: 1px solid #ffffff88;
+      border-radius: 50%;
+      width: 2.75rem;
+      height: 2.75rem;
+      background: #102d50db;
+      color: white;
+      cursor: pointer;
+    }
+
+    .gallery-toggle::before {
+      content: "";
+      display: block;
+      margin: auto;
+      width: 4px;
+      height: 14px;
+      border-inline: 4px solid;
+    }
+
+    .gallery-toggle.paused::before {
+      width: 0;
+      height: 0;
+      border: 8px solid transparent;
+      border-left: 12px solid;
+      border-right: 0;
+      transform: translateX(2px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .photo-gallery img:hover { transform: none; }
+    }
+
+    @media (max-width: 768px) {
+      .gallery-toggle { right: 1.75rem; }
+    }
+
+    .scope {
+      text-align: left;
+      margin-bottom: 2rem;
+    }
+
+    .scope h2 { margin-bottom: 0.35rem; }
+    .scope > p { margin-top: 0; }
+
+    .topics-of-interest {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .topics-of-interest details {
+      background: white;
+      border: 1px solid #d5e1ed;
+      border-radius: 8px;
+    }
+
+    .topics-of-interest summary {
+      display: grid;
+      grid-template-columns: 1.6rem 1fr 1rem;
+      gap: 0.85rem;
+      padding: 1.1rem;
+      border-radius: inherit;
+      cursor: pointer;
+      list-style: none;
+      color: #505e6e;
+      font-size: 0.95rem;
+    }
+
+    .topics-of-interest summary::-webkit-details-marker { display: none; }
+
+    .topics-of-interest details:not([open]) summary {
+      box-sizing: border-box;
+      height: 100%;
+      align-content: start;
+    }
+
+    .topics-of-interest summary strong {
+      color: midnightblue;
+      display: block;
+      font-size: 1.05rem;
+      line-height: 1.35;
+      margin-bottom: 0.35rem;
+    }
+
+    .topics-of-interest svg {
+      width: 100%;
+      fill: none;
+      stroke: #0a66c2;
+      stroke-width: 1.65;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+
+    .topics-of-interest summary::after {
+      content: "";
+      width: 0.48rem;
+      height: 0.48rem;
+      margin: 0.3rem auto 0;
+      border: solid #0a66c2;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    .topics-of-interest details[open] summary::after {
+      transform: translateY(0.25rem) rotate(225deg);
+    }
+
+    .topics-of-interest details:hover,
+    .topics-of-interest details[open] { border-color: #3a79b7; }
+
+    .topics-of-interest details ul {
+      margin: 0 1.1rem 1.1rem;
+      padding-left: 1.25rem;
+      font-size: 0.95rem;
+      color: #384859;
+    }
+
+    .topics-of-interest li::marker { color: #ad420e; }
+    .topics-of-interest li + li { margin-top: 0.3rem; }
+
+    @media (max-width: 768px) {
+      .topics-of-interest { grid-template-columns: minmax(0, 1fr); }
+      .topics-of-interest summary { padding: 0.9rem; gap: 0.65rem; }
+    }
+
+    @media (max-width: 420px) {
+      .topics-of-interest summary { grid-template-columns: 1.35rem 1fr 0.85rem; }
+      .topics-of-interest summary span { display: contents; }
+      .topics-of-interest summary strong { margin: 0; }
+      .topics-of-interest summary::after { grid-area: 1 / 3; }
+      .topics-of-interest summary .description { display: block; grid-column: 1 / -1; }
+    }
+  </style>
 </head>
 <body>
 
-<nav>
+<a class="skip-link" href="#main">Skip to main content</a>
+<nav aria-label="Past events">
   <a href="index.html">AI-DHWP 2025</a>
   <a href="laapl2025.html">LAAPL 2025</a>
   <a href="2026.html">AI-DHWP 2026</a>
 </nav>
 
 <header>
-  <h1>The <span class="highlight-orange">2nd</span> International Workshop on AI-empowered Digital Health and Well-being Promotion (AI-DHWP)</h1>
-  <h3><span class="highlight-orange">November 9-13, 2026</span> - <span class="underline">Melbourne, Australia</span></h3>
-  <h3>on The 11th IEEE Cyber Science and Technology Congress  (<a href="https://cyber-science.org/2026/cyberscitech/">IEEE CyberSciTech 2026</a>)</h3>
+  <h1>The <span class="highlight-orange">3rd</span> International Conference on Human Computing (HumanCom)</h1>
+  <p><span class="highlight-orange">August 22–29, 2027</span> · Dublin, Ireland</p>
+  <p>Part of the 12th IEEE Cyber Science and Technology Congress (<a href="https://cyber-science.org/2027/cyberscitech/">IEEE CyberSciTech 2027</a>)</p>
 </header>
 
-<div class="image-slider">
-  <div class="slider-track">
-    <img src="assets/aidhwp2026/image1.jpg" alt="Slide 1" />
-    <img src="assets/aidhwp2026/image2.jpg" alt="Slide 2" />
-    <img src="assets/aidhwp2026/image3.jpg" alt="Slide 3" />
-    <img src="assets/aidhwp2026/image4.jpg" alt="Slide 4" />
+<div class="photo-gallery" role="region" aria-label="Melbourne photo gallery">
+  <button type="button" class="gallery-toggle" hidden aria-label="Pause automatic scrolling" aria-controls="photos"></button>
+  <div class="image-slider" id="photos" tabindex="0" aria-label="City photos. Use the left and right arrow keys to scroll." role="group">
+    <div class="slider-track">
+      <img src="assets/aidhwp2026/image1.jpg" alt="A green tram passing Flinders Street Station in Melbourne." />
+      <img src="assets/aidhwp2026/image2.jpg" alt="Gothic cathedral with pointed spires against a clear blue sky." />
+      <img src="assets/aidhwp2026/image3.jpg" alt="Lights from Melbourne’s waterfront buildings reflected in the river at night." />
+      <img src="assets/aidhwp2026/image4.jpg" alt="Aerial view of the Yarra River winding past parks and Melbourne’s skyline." />
+    </div>
   </div>
 </div>
 
+<script>
+  (() => {
+    const slider = document.querySelector('.photo-gallery .image-slider');
+    const track = slider.querySelector('.slider-track');
+    const toggle = document.querySelector('.gallery-toggle');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const photos = Array.from(track.children);
+    const pixelsPerSecond = 36;
 
-<main>
+    // Repeat the strip once so the last photo scrolls directly into the first.
+    for (const photo of photos) {
+      const copy = photo.cloneNode();
+      copy.alt = '';
+      copy.setAttribute('aria-hidden', 'true');
+      track.append(copy);
+    }
+    slider.classList.add('rolling');
+    toggle.hidden = false;
+
+    let paused = reducedMotion.matches;
+    let hovered = false;
+    let visible = false;
+    let interacting = false;
+    let resumeTimer;
+    let frame;
+    let lastTime;
+    let fraction = 0;
+    let loopWidth;
+
+    function measure() {
+      loopWidth = track.children[photos.length].offsetLeft - photos[0].offsetLeft;
+    }
+
+    function roll(time) {
+      const elapsed = Math.max(0, Math.min(time - lastTime, 64));
+      lastTime = time;
+      // Accumulate subpixel movement even when scrollLeft rounds to whole pixels.
+      const next = (slider.scrollLeft + fraction + elapsed * pixelsPerSecond / 1000) % loopWidth;
+      slider.scrollLeft = next;
+      fraction = next - slider.scrollLeft;
+      frame = requestAnimationFrame(roll);
+    }
+
+    function update() {
+      cancelAnimationFrame(frame);
+      toggle.classList.toggle('paused', paused);
+      toggle.setAttribute('aria-label', paused ? 'Start automatic scrolling' : 'Pause automatic scrolling');
+      if (paused || hovered || interacting || !visible || document.hidden || slider.matches(':focus-visible')) return;
+      lastTime = performance.now();
+      frame = requestAnimationFrame(roll);
+    }
+
+    function resumeAfterSwipe() {
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(() => {
+        interacting = false;
+        update();
+      }, 3000);
+    }
+
+    measure();
+    new ResizeObserver(measure).observe(track);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      update();
+    }).observe(slider);
+    toggle.addEventListener('click', () => {
+      paused = !paused;
+      update();
+    });
+    reducedMotion.addEventListener('change', () => {
+      paused = reducedMotion.matches;
+      update();
+    });
+    slider.addEventListener('mouseenter', () => {
+      hovered = matchMedia('(hover: hover)').matches;
+      update();
+    });
+    slider.addEventListener('mouseleave', () => {
+      hovered = false;
+      update();
+    });
+    slider.addEventListener('touchstart', () => {
+      clearTimeout(resumeTimer);
+      interacting = true;
+      update();
+    }, { passive: true });
+    slider.addEventListener('touchend', resumeAfterSwipe);
+    slider.addEventListener('touchcancel', resumeAfterSwipe);
+    slider.addEventListener('focus', update);
+    slider.addEventListener('blur', update);
+    document.addEventListener('visibilitychange', update);
+    update();
+  })();
+</script>
+
+
+<main id="main" tabindex="-1">
   <section>
     <h2>Aim and Scope</h2>
 
-    <p>With the spread of information technology in healthcare, there is growing interest in using AI to support health management and well-being in daily life. As more data become available from wearables, sensors, and online platforms, new possibilities emerge for understanding health conditions, human behaviors, and predicting health risks. </p>
-      
-    <p>This workshop focuses on <strong><span class="underline">AI-empowered and human-centered approaches that apply to healthcare</span></strong>. It aims to promote digital health technologies that provide opportunities to support healthcare. We hope to bring together researchers to explore how AI can contribute to health and well-being promotion.</p>
+    <p>HumanCom proposes the central question &quot;how computing can address humanistic needs and improve societal well-being&quot;.</p>
+
+    <p>HumanCom seeks practical methods, implemented systems, and evaluated prototypes that offer a clear path toward real-world use. Contributions may introduce new techniques or apply established approaches to meaningful problems. Foundational research is welcome when supported by an implementation and evaluation connected to a concrete application.</p>
+
+    <p>Through research presentations, demonstrations, interactive poster sessions, HumanCom's ultimate goal is to bring industry people, tech-enthusiasts, and academic researchers together and share their contributions on how to use computing to improve life, education, work, and community services.</p>
   </section>
 
-  <section>
-    <h2>Topics of interest include, but are not limited to:</h2>
-    <ul class="two-column-list">
-      <li>Big Data Analytics in Health</li>
-      <li>Causal Discovery and Inference in Health</li>
-      <li>Multimodal Data Fusion in Health</li>
-      <li>Health Analysis with Wearable Sensor & IoT Data</li>
-      <li>Health Analysis with Social Media Data</li>
-      <li>Biometric Analysis (gait, eye-tracking, falls, etc.)</li>
-      <li>AI for Human Behavior Modeling</li>
-      <li>AI for Aging and Gerontechnology</li>
-      <li>AI for Digital Mental Health</li>
-      <li>AI Agents for Digital Health</li>
-      <li>Explainable AI for Digital Health</li>
-      <li>Machine Learning and Deep Learning for Healthcare</li>
-      <li>Data-Driven Smart Health Applications</li>
-      <li>Human-AI Interaction for Health and Well-being Promotion</li>
-      <li>Metaverse and Digital Twin for Healthcare</li>
-      <li>Blockchain and Federated Learning for Digital Health</li>
-      <li>Privacy Protection Concern in Digital Health</li>
-      <li>Ethics, Security, and Fairness in Digital Health</li>
-    </ul>
+  <section class="scope" aria-labelledby="topics-heading">
+    <h2 id="topics-heading">Topics of interest</h2>
+    <p>We welcome submissions on the topics listed alphabetically below and on related areas. Select a topic to show or hide its details.</p>
+    <div class="topics-of-interest">
+      <details>
+        <summary>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="5" y="5" width="14" height="14" rx="2"/>
+            <path d="M9 9h6v6H9ZM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/>
+          </svg>
+          <span><strong>Cyber-physical systems and ubiquitous computing</strong>
+            <span class="description">Applications using sensors, embedded devices, and connected systems to support people in physical spaces.</span>
+          </span>
+        </summary>
+        <ul>
+          <li>Smart Home Appliances</li>
+          <li>Human-IOT interactions</li>
+          <li>Distributed IOT systems</li>
+        </ul>
+      </details>
+      <details>
+        <summary>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21C10 19 2 14 2 8.5a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3C22 14 14 19 12 21Z"/>
+            <path d="M5 12h4l2-4 2.5 7 2-3H19"/>
+          </svg>
+          <span><strong>Digital health and well-being</strong>
+            <span class="description">Using technologies for health management, well-being, and public health</span>
+          </span>
+        </summary>
+        <ul>
+          <li>Health monitoring and wearable sensing</li>
+          <li>Digital tools for promoting public health awareness</li>
+          <li>Assistive technologies for aging and independent living</li>
+          <li>Communication technologies for patients and providers</li>
+        </ul>
+      </details>
+      <details>
+        <summary>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M10 18H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v7M2 8h20"/>
+            <path d="m12 11 3 11 2-4 4-2Z"/>
+          </svg>
+          <span><strong>Human interaction and user experience</strong>
+            <span class="description">Interface design and accessibility tools that make computing easier to use.</span>
+          </span>
+        </summary>
+        <ul>
+          <li>Accessible interfaces and assistive input methods</li>
+          <li>Speech, guesture recognition</li>
+          <li>Participatory design and usability studies</li>
+        </ul>
+      </details>
+      <details>
+        <summary>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 6C9 4 5 4 2 4.5v14C5 18 9 18 12 20c3-2 7-2 10-1.5v-14C19 4 15 4 12 6Zm0 0v14"/>
+          </svg>
+          <span><strong>Learning and education</strong>
+            <span class="description">Tools that support teaching, learning, skill development, and access to educational resources.</span>
+          </span>
+        </summary>
+        <ul>
+          <li>AI-assisted tutoring/personalized feedback</li>
+          <li>Learning analytics and assessment tools for educators</li>
+          <li>Accessible learning technologies</li>
+        </ul>
+      </details>
+      <details>
+        <summary>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2 21 6v5c0 5-4 9-9 11-5-2-9-6-9-11V6Z"/>
+            <path d="m8 12 3 3 5-6"/>
+          </svg>
+          <span><strong>Privacy, security, and trust</strong>
+            <span class="description">Practical approaches that protect information and make systems more reliable.</span>
+          </span>
+        </summary>
+        <ul>
+          <li>Privacy-preserving data sharing for confidential applications</li>
+          <li>Social Engineering Techniques and Prevention</li>
+          <li>Consent and transparency in digital services</li>
+        </ul>
+      </details>
+      <details>
+        <summary>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10L3 7m9 5 9-5m-9 5v10M7.5 4.5l9 5"/>
+          </svg>
+          <span><strong>Prototypes, deployment, and lessons learned</strong>
+            <span class="description">Implemented applications, field studies, and experience reports examining what works, what fails, and what can be improved.</span>
+          </span>
+        </summary>
+        <ul>
+          <li>Prototype evaluation with intended users</li>
+          <li>Integration of existing tools and workflows</li>
+          <li>Deployment failures and design revisions</li>
+        </ul>
+      </details>
+      <details>
+        <summary>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="7" width="20" height="14" rx="2"/>
+            <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12q10 4 20 0M12 13v3"/>
+          </svg>
+          <span><strong>Work, business, and essential services</strong>
+            <span class="description">Practical solutions that improve workflows, support workers, and strengthen supply chains and service delivery.</span>
+          </span>
+        </summary>
+        <ul>
+          <li>Automated work-task and decision support</li>
+          <li>Supply chain planning and logistics</li>
+          <li>Scheduling and resource allocation for public services</li>
+        </ul>
+      </details>
+    </div>
   </section>
 
   <section>
@@ -73,7 +464,7 @@
 
     <p>All accepted papers will be published in <strong>IEEE CPS Proceedings (IEEE-DL and EI indexed)</strong>.</p>
 
-    <p><strong>Download the full CFP <a href="assets/aidhwp2026/AIDHWP2026_CFP.pdf">here</a></strong></p>
+    <p><strong><a href="assets/aidhwp2026/AIDHWP2026_CFP.pdf">Download the AI-DHWP 2026 call for papers (PDF)</a></strong></p>
   </section>
   <section>
     <h2>Important Dates</h2>
@@ -110,14 +501,15 @@
       
     </ul>
 
-    <p><strong>CONTACT US: aidhwp1@gmail.com</strong></p>
+    <p><strong>Contact us at <a href="mailto:aidhwp1@gmail.com">aidhwp1@gmail.com</a></strong></p>
     
   </section>
   
 </main>
 
 <footer>
-  &copy; 2026 AI-DHWP Organizing Committee
+  &copy; 2027 HumanCom Organizing Committee
+  <p><strong>Accessibility enhanced.</strong> This page supports keyboard navigation, image descriptions, and reduced motion.</p>
 </footer>
 
 </body>
